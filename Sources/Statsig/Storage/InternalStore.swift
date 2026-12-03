@@ -128,7 +128,8 @@ class InternalStore {
                     name: forName,
                     value: override,
                     ruleID: "override",
-                    evalDetails: cache.getEvaluationDetails(.LocalOverride)
+                    evalDetails: cache.getEvaluationDetails(.LocalOverride),
+                    skipExposure: cache.getGate(forName).skipExposure
                 )
             }
             return cache.getGate(forName)

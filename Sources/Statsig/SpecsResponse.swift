@@ -30,6 +30,7 @@ enum SpecType {
 }
 
 struct Spec: Decodable {
+    var skipExposure: Bool?
     let name: String
     let type: String
     let salt: String

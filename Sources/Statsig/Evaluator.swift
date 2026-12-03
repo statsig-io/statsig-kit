@@ -29,7 +29,8 @@ class Evaluator {
             value: evaluationResult.boolValue,
             ruleID: evaluationResult.ruleID,
             evalDetails: self.evalDetails(reason: .Recognized),
-            secondaryExposures: evaluationResult.secondaryExposures
+            secondaryExposures: evaluationResult.secondaryExposures,
+            skipExposure: spec.skipExposure
         )
     }
 
