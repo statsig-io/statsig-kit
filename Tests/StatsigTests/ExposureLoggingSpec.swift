@@ -26,7 +26,7 @@ class ExposureLoggingSpec: BaseSpec {
                             "quiet_gate".sha256(): ["value": true, "skip_exposure": true],
                             "a_gate".sha256(): [
                                 "value": true
-                            ]
+                            ],
                         ],
                         "dynamic_configs": [
                             "an_experiment".sha256(): [
