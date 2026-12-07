@@ -23,9 +23,10 @@ class ExposureLoggingSpec: BaseSpec {
                 _ = TestUtils.startWithResponseAndWait(
                     [
                         "feature_gates": [
+                            "quiet_gate".sha256(): ["value": true, "skip_exposure": true],
                             "a_gate".sha256(): [
                                 "value": true
-                            ]
+                            ],
                         ],
                         "dynamic_configs": [
                             "an_experiment".sha256(): [
@@ -68,6 +69,16 @@ class ExposureLoggingSpec: BaseSpec {
                     expect(logs).to(haveCount(1))
                     expect(logs[0][jsonDict: "metadata"]?["gate"] as? String).to(equal("a_gate"))
                     expect(logs[0]["eventName"] as? String).to(equal("statsig::gate_exposure"))
+                }
+
+                it("returns a suppressed gate value without logging an automatic exposure") {
+                    expect(Statsig.checkGate("quiet_gate")).to(beTrue())
+                    skipFrame()
+                    expect(logs).to(beEmpty())
+                    Statsig.manuallyLogGateExposure("quiet_gate")
+                    skipFrame()
+                    expect(logs.first?[jsonDict: "metadata"]?["gate"] as? String)
+                        .to(equal("quiet_gate"))
                 }
 
                 it("logs config exposures") {

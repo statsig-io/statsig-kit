@@ -29,7 +29,8 @@ class Evaluator {
             value: evaluationResult.boolValue,
             ruleID: evaluationResult.ruleID,
             evalDetails: self.evalDetails(reason: .Recognized),
-            secondaryExposures: evaluationResult.secondaryExposures
+            secondaryExposures: evaluationResult.secondaryExposures,
+            skipExposure: spec.skipExposure
         )
     }
 
@@ -360,12 +361,13 @@ class Evaluator {
         var exposures = [[String: String]]()
         var gateResult: EvaluationResult? = nil
 
-        if let gateSpec = getSpec(.gate, gateName) {
+        let gateSpec = getSpec(.gate, gateName)
+        if let gateSpec = gateSpec {
             gateResult = evaluateSpec(gateSpec, user)
         }
 
         exposures.append(contentsOf: gateResult?.secondaryExposures ?? [])
-        if !gateName.hasPrefix("segment:") {
+        if gateSpec?.skipExposure != true && !gateName.hasPrefix("segment:") {
             exposures.append([
                 "gate": gateName,
                 "gateValue": String(gateResult?.boolValue ?? false),

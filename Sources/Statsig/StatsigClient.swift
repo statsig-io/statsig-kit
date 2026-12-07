@@ -378,7 +378,9 @@ extension StatsigClient {
                 user: currentUser, name: gateName, original: original) ?? original
 
         if shouldExpose {
-            logGateExposureForGate(gateName, gate: gate, isManualExposure: false)
+            if original.skipExposure != true && gate.skipExposure != true {
+                logGateExposureForGate(gateName, gate: gate, isManualExposure: false)
+            }
         } else {
             logger.incrementNonExposedCheck(gateName)
         }
